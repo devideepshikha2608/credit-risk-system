@@ -1,0 +1,9 @@
+{
+  "base_score": 600,
+  "base_odds": 5,
+  "pdo": 20,
+  "factor": 28.85390081777927,
+  "offset": 553.5614381022527,
+  "cutoff_pd": 0.31000000000000005,
+  "calibration": "uncalibrated"
+}

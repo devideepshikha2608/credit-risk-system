@@ -1,0 +1,54 @@
+{
+  "params": {
+    "learning_rate": 0.02919606680738317,
+    "num_leaves": 12,
+    "min_child_samples": 515,
+    "feature_fraction": 0.5628089019371093,
+    "bagging_fraction": 0.7182660028479544,
+    "lambda_l2": 0.004113848428946308
+  },
+  "n_trees": 427,
+  "features": [
+    "annual_income",
+    "emp_length",
+    "fico",
+    "credit_history_months",
+    "open_accounts",
+    "total_accounts",
+    "delinq_2yrs",
+    "inquiries_6m",
+    "public_records",
+    "revol_util",
+    "dti",
+    "loan_amount",
+    "log_income",
+    "loan_to_income",
+    "payment_to_income",
+    "open_to_total_acc",
+    "emp_length_missing",
+    "revol_util_missing",
+    "channel",
+    "home_ownership",
+    "verification_status",
+    "purpose",
+    "term"
+  ],
+  "categorical": [
+    "channel",
+    "home_ownership",
+    "verification_status",
+    "purpose",
+    "term"
+  ],
+  "monotone": {
+    "fico": -1,
+    "dti": 1,
+    "inquiries_6m": 1,
+    "delinq_2yrs": 1,
+    "public_records": 1,
+    "payment_to_income": 1,
+    "loan_to_income": 1,
+    "revol_util": 1,
+    "credit_history_months": -1
+  }
+}

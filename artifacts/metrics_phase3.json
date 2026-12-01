@@ -1,0 +1,29 @@
+{
+  "logreg": {
+    "auc": 0.7902,
+    "gini": 0.5804,
+    "ks": 0.4345,
+    "brier": 0.1169,
+    "log_loss": 0.3815,
+    "mean_pred": 0.1925,
+    "default_rate": 0.1814
+  },
+  "lgbm": {
+    "auc": 0.8026,
+    "gini": 0.6051,
+    "ks": 0.4554,
+    "brier": 0.1128,
+    "log_loss": 0.3697,
+    "mean_pred": 0.1916,
+    "default_rate": 0.1814
+  },
+  "oracle (ceiling)": {
+    "auc": 0.8087,
+    "gini": 0.6173,
+    "ks": 0.4636,
+    "brier": 0.111,
+    "log_loss": 0.3644,
+    "mean_pred": 0.1832,
+    "default_rate": 0.1814
+  }
+}

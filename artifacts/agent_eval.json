@@ -1,0 +1,122 @@
+[
+  {
+    "question": "Why was applicant 189317 declined?",
+    "tool_ok": true,
+    "grounded": true,
+    "key_fact": true,
+    "secs": 6.5,
+    "called": [
+      "explain_applicant"
+    ],
+    "ungrounded": [],
+    "answer": "Applicant 189317 was declined due to a high probability of default (PD = 98.59%). The primary reasons were:\n\n- **Credit Score Too Low**: FICO score of 580.\n- **Insufficient Credit History**: Only 0.5 years of credit history.\n- **High Debt-to-Income Ratio**: DTI of 33.8%.\n- **High Revolving Utilization**: 94% of revolving balances utilized.\n\nThese factors contributed significantly to the decision."
+  },
+  {
+    "question": "What is the probability of default for loan 189317?",
+    "tool_ok": true,
+    "grounded": true,
+    "key_fact": true,
+    "secs": 7.7,
+    "called": [
+      "explain_applicant"
+    ],
+    "ungrounded": [],
+    "answer": "The probability of default for loan 189317 is 98.59%. The primary reasons for this high risk include:\n\n- **Credit Score**: The FICO score is 580, which is too low.\n- **Credit History**: The length of the credit history is only 0.5 years, which is insufficient.\n- **Debt-to-Income Ratio**: The DTI is 33.8%, which is too high.\n- **Revolving Utilization**: 94% of the revolving balances are utilized, which is too high.\n\nThe model scored this application as 431, and the decision was to decline the loan. The actual outcome was a default."
+  },
+  {
+    "question": "If applicant 189317 had a FICO of 720, would the decision change?",
+    "tool_ok": true,
+    "grounded": true,
+    "key_fact": true,
+    "secs": 6.4,
+    "called": [
+      "what_if_applicant"
+    ],
+    "ungrounded": [],
+    "answer": "The decision for applicant 189317 would remain the same (decline) even if their FICO score was 720. The score would increase to 508, but the primary reasons for decline would still be:\n\n- Length of credit history insufficient (0.5 years)\n- Debt-to-income ratio too high (33.8%)\n- Income insufficient for amount requested ($17,600/yr)\n- Proportion of revolving balances to limits too high (94% utilized)"
+  },
+  {
+    "question": "Did anything drift in May 2024?",
+    "tool_ok": true,
+    "grounded": true,
+    "key_fact": true,
+    "secs": 5.9,
+    "called": [
+      "drift_report"
+    ],
+    "ungrounded": [],
+    "answer": "In May 2024, the model score PSI was 0.1619, which is within the amber zone. However, there were significant feature drifts, particularly for \"channel\" (PSI = 4.453, red), \"revol_util\" (PSI = 1.6471, red), and \"inquiries_6m\" (PSI = 0.2734, red). These features may require further investigation."
+  },
+  {
+    "question": "Was the model well calibrated in December 2024?",
+    "tool_ok": true,
+    "grounded": true,
+    "key_fact": true,
+    "secs": 5.7,
+    "called": [
+      "model_performance"
+    ],
+    "ungrounded": [],
+    "answer": "The model was not well calibrated in December 2024, as indicated by a calibration gap of -0.0769, which is marked as \"red\" in the status. This suggests that the predicted probabilities do not match the actual default rates."
+  },
+  {
+    "question": "Show me the PSI trend for fico.",
+    "tool_ok": true,
+    "grounded": true,
+    "key_fact": true,
+    "secs": 8.3,
+    "called": [
+      "drift_trend"
+    ],
+    "ungrounded": [],
+    "answer": "The PSI trend for the FICO score from January 2023 to December 2024 shows an increasing trend, with the PSI value crossing into the amber and red zones multiple times. Specifically, the PSI was below 0.1 until September 2023, then it increased to 0.2445 in January 2024, and has remained above 0.26 since October 2024. This indicates a significant shift in the distribution of FICO scores over time, which may affect the model's performance."
+  },
+  {
+    "question": "What is the model's AUC on the test set?",
+    "tool_ok": true,
+    "grounded": true,
+    "key_fact": true,
+    "secs": 4.6,
+    "called": [
+      "model_performance"
+    ],
+    "ungrounded": [],
+    "answer": "The model's AUC on the 2022 test set is 0.8026 for the LGBM model."
+  },
+  {
+    "question": "What are the most important factors in the model?",
+    "tool_ok": true,
+    "grounded": true,
+    "key_fact": true,
+    "secs": 5.2,
+    "called": [
+      "global_importance"
+    ],
+    "ungrounded": [],
+    "answer": "The most important factors in the model, based on mean absolute SHAP values, are:\n\n1. **Credit score too low** (0.4872)\n2. **Length of credit history insufficient** (0.2562)\n3. **Income insufficient for amount requested** (0.1767)\n4. **Length of employment** (0.1657)\n5. **Too many recent credit inquiries** (0.1604)"
+  },
+  {
+    "question": "What approval cut-off does the model use?",
+    "tool_ok": true,
+    "grounded": true,
+    "key_fact": true,
+    "secs": 4.7,
+    "called": [
+      "model_performance"
+    ],
+    "ungrounded": [],
+    "answer": "The model uses a score cut-off of 577 to approve applications. Applications with a score equal to or greater than 577 are approved."
+  },
+  {
+    "question": "Explain applicant 1.",
+    "tool_ok": true,
+    "grounded": true,
+    "key_fact": true,
+    "secs": 3.0,
+    "called": [
+      "explain_applicant"
+    ],
+    "ungrounded": [],
+    "answer": "The loan ID you provided (1) is not within the valid range for the 2022 test set. Valid loan IDs range from 167486 to 221368. Please provide a loan ID within this range for further analysis."
+  }
+]

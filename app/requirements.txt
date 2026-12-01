@@ -1,0 +1,12 @@
+numpy
+pandas
+pyarrow
+scikit-learn
+lightgbm
+matplotlib
+jinja2
+duckdb
+streamlit
+langgraph
+langchain-ollama
+langchain-core

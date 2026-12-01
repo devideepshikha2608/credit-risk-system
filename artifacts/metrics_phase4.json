@@ -1,0 +1,40 @@
+{
+  "calibration": {
+    "uncalibrated": {
+      "auc": 0.8026,
+      "brier": 0.1128,
+      "log_loss": 0.3697,
+      "ece": 0.0103,
+      "mae_vs_true_pd": 0.025,
+      "mean_pred": 0.1916,
+      "default_rate": 0.1814
+    },
+    "platt": {
+      "auc": 0.8026,
+      "brier": 0.1129,
+      "log_loss": 0.3701,
+      "ece": 0.014,
+      "mae_vs_true_pd": 0.0265,
+      "mean_pred": 0.1954,
+      "default_rate": 0.1814
+    },
+    "isotonic": {
+      "auc": 0.8022,
+      "brier": 0.1129,
+      "log_loss": 0.3703,
+      "ece": 0.014,
+      "mae_vs_true_pd": 0.0274,
+      "mean_pred": 0.1954,
+      "default_rate": 0.1814
+    }
+  },
+  "policy": {
+    "cutoff_pd": 0.31,
+    "cutoff_score": 577,
+    "approval_rate": 0.812,
+    "bad_rate_approved": 0.105,
+    "bad_rate_declined": 0.513,
+    "profit_approve_all_$M": 58.1,
+    "profit_with_model_$M": 72.5
+  }
+}

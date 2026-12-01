@@ -1,0 +1,140 @@
+{
+  "age_band": {
+    "21-29": {
+      "n": 8198.0,
+      "approval_rate": 0.5022,
+      "mean_pd": 0.3681,
+      "actual_default": 0.379,
+      "approve_if_repaid": 0.6411,
+      "approve_if_defaulted": 0.2745,
+      "calib_gap": -0.0109,
+      "AIR": 0.5666,
+      "flag": "REVIEW"
+    },
+    "30-39": {
+      "n": 15916.0,
+      "approval_rate": 0.8059,
+      "mean_pd": 0.2054,
+      "actual_default": 0.194,
+      "approve_if_repaid": 0.8782,
+      "approve_if_defaulted": 0.5055,
+      "calib_gap": 0.0114,
+      "AIR": 0.9092,
+      "flag": ""
+    },
+    "40-49": {
+      "n": 17699.0,
+      "approval_rate": 0.8863,
+      "mean_pd": 0.1471,
+      "actual_default": 0.127,
+      "approve_if_repaid": 0.9315,
+      "approve_if_defaulted": 0.5756,
+      "calib_gap": 0.0201,
+      "AIR": 1.0,
+      "flag": ""
+    },
+    "50-61": {
+      "n": 10281.0,
+      "approval_rate": 0.9195,
+      "mean_pd": 0.1203,
+      "actual_default": 0.1039,
+      "approve_if_repaid": 0.9517,
+      "approve_if_defaulted": 0.6414,
+      "calib_gap": 0.0165,
+      "AIR": 1.0374,
+      "flag": ""
+    },
+    "62+": {
+      "n": 1789.0,
+      "approval_rate": 0.9435,
+      "mean_pd": 0.1096,
+      "actual_default": 0.1476,
+      "approve_if_repaid": 0.9784,
+      "approve_if_defaulted": 0.7424,
+      "calib_gap": -0.038,
+      "AIR": 1.0646,
+      "flag": ""
+    }
+  },
+  "region": {
+    "Midwest": {
+      "n": 11344.0,
+      "approval_rate": 0.8114,
+      "mean_pd": 0.193,
+      "actual_default": 0.178,
+      "approve_if_repaid": 0.8856,
+      "approve_if_defaulted": 0.4685,
+      "calib_gap": 0.015,
+      "AIR": 1.0,
+      "flag": ""
+    },
+    "Northeast": {
+      "n": 9584.0,
+      "approval_rate": 0.8094,
+      "mean_pd": 0.1924,
+      "actual_default": 0.1842,
+      "approve_if_repaid": 0.8868,
+      "approve_if_defaulted": 0.4663,
+      "calib_gap": 0.0082,
+      "AIR": 0.9976,
+      "flag": ""
+    },
+    "South": {
+      "n": 20632.0,
+      "approval_rate": 0.8126,
+      "mean_pd": 0.1913,
+      "actual_default": 0.1811,
+      "approve_if_repaid": 0.889,
+      "approve_if_defaulted": 0.4671,
+      "calib_gap": 0.0102,
+      "AIR": 1.0016,
+      "flag": ""
+    },
+    "West": {
+      "n": 12323.0,
+      "approval_rate": 0.8151,
+      "mean_pd": 0.1902,
+      "actual_default": 0.183,
+      "approve_if_repaid": 0.8908,
+      "approve_if_defaulted": 0.4767,
+      "calib_gap": 0.0072,
+      "AIR": 1.0046,
+      "flag": ""
+    }
+  },
+  "lda": {
+    "current model": {
+      "AUC": 0.8026,
+      "bad_rate_approved": 0.1048,
+      "AIR 21-29": 0.5666,
+      "AIR 30-39": 0.9092,
+      "AIR 50-61": 1.0374,
+      "AIR 62+": 1.0646
+    },
+    "- credit_history": {
+      "AUC": 0.7989,
+      "bad_rate_approved": 0.1059,
+      "AIR 21-29": 0.6096,
+      "AIR 30-39": 0.9045,
+      "AIR 50-61": 1.0403,
+      "AIR 62+": 1.0662
+    },
+    "- credit_history, emp_length": {
+      "AUC": 0.7937,
+      "bad_rate_approved": 0.1075,
+      "AIR 21-29": 0.6935,
+      "AIR 30-39": 0.9113,
+      "AIR 50-61": 1.0474,
+      "AIR 62+": 1.0809
+    },
+    "- history, emp, accounts": {
+      "AUC": 0.7832,
+      "bad_rate_approved": 0.111,
+      "AIR 21-29": 0.829,
+      "AIR 30-39": 0.9373,
+      "AIR 50-61": 1.0451,
+      "AIR 62+": 1.0851
+    }
+  },
+  "proxy_auc_age_21_29": 0.9856
+}
