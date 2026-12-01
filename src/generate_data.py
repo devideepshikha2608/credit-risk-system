@@ -9,10 +9,13 @@ monitoring layer has real events to detect:
                          defaults rise for the same applicant profile (concept drift).
   2. 2022-07 onward      Rate hikes: base interest rate climbs ~4 points;
                          high-DTI borrowers default more (concept drift).
-  3. 2023-01 onward      New "broker" channel ramps from 0% to ~35% of volume,
-                         bringing lower-FICO, higher-inquiry applicants (covariate drift).
-  4. 2023-01 onward      Wage inflation: reported income shifts up ~10% (covariate drift).
-  5. 2024-04 .. 2024-06  Data-quality bug: revol_util missing for ~40% of rows
+  3. 2023-01 onward      New "broker" channel ramps from 0% to ~55% of volume,
+                         bringing lower-FICO, higher-inquiry applicants (covariate drift)
+                         plus risk the features do not capture (concept drift).
+  4. 2023-01 onward      Wage inflation: reported income shifts up ~25% (covariate drift).
+  5. 2024-01 onward      Labour-market slowdown: unemployment 4.5% -> 7.5%,
+                         defaults rise for the same applicant profile (concept drift).
+  6. 2024-04 .. 2024-06  Data-quality bug: revol_util missing for ~40% of rows
                          (pipeline drift, should trigger a missing-rate alert).
 
 Outputs
@@ -49,6 +52,8 @@ unemp = 4.0 + 0.1 * np.sin(t / 6)
 unemp[shock] = np.linspace(12.0, 7.0, shock.sum())
 recovery = (months > "2020-12-01") & (months <= "2021-12-01")
 unemp[recovery] = np.linspace(6.5, 4.2, recovery.sum())
+slowdown = months >= "2024-01-01"                                  # 2024 labour-market slowdown
+unemp[slowdown] = np.linspace(4.5, 7.5, slowdown.sum())
 
 base_rate = np.full(len(months), 2.0)
 base_rate[months >= "2020-03-01"] = 0.25
@@ -125,6 +130,26 @@ region = rng.choice(["Northeast", "Midwest", "South", "West"], n,
                     p=[0.18, 0.21, 0.38, 0.23])
 
 
+# ---------------------------------------------------------------- 3b. extra 2023-24 drift
+# Uses its OWN random generator and only touches 2023+ rows, so the 2018-2022 data
+# (and every model trained on it) is byte-for-byte unchanged.
+rng2 = np.random.default_rng(SEED + 1)
+prod = issue_d >= "2023-01-01"
+# broker share: ramp faster - ~45% by end of 2023, ~55% by end of 2024
+days = (issue_d - pd.Timestamp("2023-01-01")).days
+target = np.clip(days / 365, 0, 1) * 0.45 + np.clip((days - 365) / 365, 0, 1) * 0.10
+extra = prod & ~is_broker & (rng2.random(n) < np.clip((target - p_broker) / (1 - p_broker), 0, 1))
+channel = np.where(extra, "broker", channel)
+is_broker = channel == "broker"
+# broker applicants are weaker on paper
+fico = np.where(is_broker, np.clip(fico - rng2.integers(15, 45, n), 580, 850), fico)
+inquiries_6m = np.where(is_broker, inquiries_6m + rng2.poisson(1.0, n), inquiries_6m)
+revol_util = np.where(is_broker, np.clip(revol_util + 8, 0, 130), revol_util).round(1)
+verification_status = np.where(extra & (rng2.random(n) < 0.4), "Not Verified", verification_status)
+# stronger wage inflation (total ~ +25% vs pre-2023)
+annual_income = np.where(prod, (annual_income * 1.14 / 100).round() * 100, annual_income)
+
+
 # ---------------------------------------------------------------- 4. loan terms
 loan_amount = np.clip(annual_income * rng.uniform(0.05, 0.35, n), 1000, 40000)
 loan_amount = (loan_amount / 25).round() * 25
@@ -175,7 +200,7 @@ logit = (
     + 1.0 * (dti > 30) * (annual_income < 45000)                   # interaction
     + 0.12 * (m_unemp - 4.0)                                       # macro: concept drift 1
     + 0.035 * np.maximum(m_rate - 2.0, 0) * np.maximum(dti - 20, 0) / 5  # concept drift 2
-    + 0.15 * is_broker                                             # unobserved broker risk
+    + 0.45 * is_broker                                             # unobserved broker risk
     + 1.3 * (dti > 25) * (fico < 670) * (term == 60)               # 3-way interaction
 )
 NOISE_SD = 1.3                                                     # life events the lender never sees
