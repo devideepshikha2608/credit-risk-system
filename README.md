@@ -59,6 +59,20 @@ Two findings from the monitoring:
 
 There were no made-up numbers. Manual review found one interpretation error that grounding checks can't catch: the agent attached a calibration "red" status to AUC.
 
+**Agent on 10xGraph (Phase 9).** The same agent is also ported to 10xGraph (formerly Agentflow) in `src/agent_txg.py`. It keeps the same tools, service layer and local qwen model, and it reaches Ollama through its OpenAI-compatible endpoint. The port adds three things:
+- **Per-thread memory.** A checkpointer keeps each conversation by `thread_id`, so callers no longer pass the history back in on every turn.
+- **Human approval.** A seventh tool, `refer_to_underwriter`, pauses the graph with `interrupt()`. It writes a ticket to `artifacts/review_queue.jsonl` only after an analyst approves. The write happens after the approval point and skips loans that already have an open ticket, because a resumed tool can run more than once.
+- **An API with no hand-written server code.** `10xgraph dev` serves the graph over REST and streaming.
+
+The 10-question evaluation runs against either backend with `python -m src.eval_agent --backend 10xgraph`.
+
+| Run | Backend | All three checks |
+|---|---|---|
+| Phase 8 | LangGraph | 10/10 |
+| Phase 9 | 10xGraph | 10/10 |
+
+Manual review of the 10xGraph run found the same class of error as Phase 8: the agent called a May 2024 score PSI of 0.1619 "acceptable" when the tool's status was amber. Rule 8 in the system prompt now tells it to report the tool's status word instead of judging thresholds itself.
+
 ## Design decisions
 - **Columns left out of the model.** `grade` and `int_rate` are outputs of the existing risk model and pricing, so using them would be circular. `age` (protected under ECOA) and `region` (redlining proxy) are kept only for fairness analysis.
 - **Monotonic constraints.** FICO, DTI, utilisation, inquiries, delinquencies, public records, affordability and credit history are constrained to move risk in the expected direction.
@@ -89,6 +103,12 @@ brew install ollama && brew services start ollama && ollama pull qwen2.5:7b
 python -m src.agent                        # chat
 python -m src.eval_agent                   # agent evaluation
 streamlit run app/streamlit_app.py         # UI
+
+# Phase 9: 10xGraph port (needs Python 3.12+)
+pip install -r requirements-10xgraph.txt
+python -m src.agent_txg                    # chat; approvals are asked in the terminal
+python -m src.eval_agent --backend 10xgraph
+10xgraph dev                               # REST + streaming API on :8000, config in 10xgraph.json
 ```
 
 ## Project layout
@@ -102,7 +122,10 @@ src/monitor.py         PSI / missing-rate / calibration monitoring -> DuckDB
 src/service.py         shared business logic
 src/api.py             FastAPI service
 src/agent.py           LangGraph agent (Ollama)
-src/eval_agent.py      agent evaluation
+src/agent_txg.py       the same agent on 10xGraph, with an approval step (Phase 9)
+src/eval_agent.py      agent evaluation (--backend langgraph | 10xgraph)
+serve_graph.py         API server entry point for 10xGraph (see the note in the file)
+10xgraph.json          10xGraph server config
 app/streamlit_app.py   UI
 tests/test_api.py      API, monotonicity and skew tests
 ```

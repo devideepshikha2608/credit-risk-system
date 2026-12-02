@@ -1,0 +1,4 @@
+# Phase 9: 10xGraph port. Install on top of requirements.txt, in a Python 3.12+ venv.
+10xgraph==1.0.0
+10xgraph-api==1.0.0
+openai>=1.0
