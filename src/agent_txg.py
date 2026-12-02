@@ -53,6 +53,9 @@ Rules:
    Report its status exactly; if it was not approved, say nothing was queued.
 8. Tools return a status (green/amber/red) for drift and calibration. Use that status word
    exactly; never judge on your own whether a PSI or gap is acceptable.
+9. For an applicant, start with the decision, PD, score and cut-off (say how close PD is to it).
+   Describe an input as high, low or good only if a reason code says so. Thresholds apply to
+   PD and score only; never invent a threshold for FICO or any other input.
 Keep answers short and concrete."""
 
 
@@ -64,7 +67,18 @@ def _j(x):
 
 def explain_applicant(loan_id: int) -> str:
     """Decision, PD, score, SHAP reason codes and application details for one applicant (2022 test set)."""
-    return _j(service.get_applicant(loan_id))
+    a = service.get_applicant(loan_id)
+    if "error" in a:
+        return _j(a)
+    cutoff = service._load()[2]["cutoff_pd"]
+    a["cutoff_pd"] = round(cutoff, 4)
+    a["pd_minus_cutoff"] = round(a["pd"] - cutoff, 4)
+    a["outcome_note"] = (
+        "actual_outcome is the synthetic-data label. No loan was issued to a declined applicant: "
+        "'repaid' means the decline was a false positive in hindsight, 'default' means it was correct."
+        if a["decision"] == "decline" else
+        "actual_outcome is what happened to this approved loan.")
+    return _j(a)
 
 
 def what_if_applicant(loan_id: int, feature: str, new_value: float) -> str:
